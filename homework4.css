@@ -1,0 +1,436 @@
+/* MIS 7375 Homework 4 - clinic intake form, teal and white theme (HW3 styles plus the new parts at the bottom) */
+
+:root {
+  --teal: #0f6e73;
+  --teal-dark: #0a4f53;
+  --teal-light: #e6f3f3;
+  --red: #b3261e;
+  --green: #1b6b3a;
+  --gray: #5f6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #1c2626;
+  background: #f4f8f8;
+  margin: 0;
+  padding: 0 0 40px 0;
+}
+
+header {
+  background: var(--teal);
+  color: white;
+  padding: 14px 24px;
+}
+
+header h1 {
+  margin: 0 0 4px 0;
+  font-size: 24px;
+}
+
+header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+form,
+#reviewOutput,
+.thanks {
+  max-width: 980px;
+  margin: 16px auto 0 auto;
+  padding: 0 16px;
+}
+
+fieldset {
+  background: white;
+  border: 1px solid #b8d3d4;
+  border-radius: 6px;
+  margin: 0 0 14px 0;
+  padding: 8px 14px 6px 14px;
+}
+
+legend {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+/* the fields sit in a grid so the page doesn't waste space */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  column-gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+}
+
+.field.wide {
+  grid-column: span 2;
+}
+
+label,
+.label {
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.label.gap {
+  margin-top: 6px;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  font-size: 14px;
+  padding: 6px 8px;
+  border: 1px solid #8aa5a6;
+  border-radius: 4px;
+  width: 100%;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--teal);
+  border-color: var(--teal);
+}
+
+/* red box while a field has a problem; goes away when it is fixed */
+.invalid {
+  border-color: var(--red) !important;
+  background: #fff4f3;
+}
+
+.hint {
+  color: var(--gray);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* the error line always takes up space so the form doesn't jump when a message shows */
+.error {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: bold;
+  min-height: 30px;
+  margin-top: 1px;
+}
+
+.dob {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dob input {
+  text-align: center;
+}
+
+.dob input:nth-of-type(1),
+.dob input:nth-of-type(2) {
+  width: 52px;
+}
+
+.dob input:nth-of-type(3) {
+  width: 76px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.choices.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.choices label {
+  font-weight: normal;
+  font-size: 14px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--teal);
+}
+
+.pain {
+  font-weight: bold;
+  color: var(--teal-dark);
+  font-size: 14px;
+}
+
+.small {
+  max-width: 120px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+button {
+  background: var(--teal);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 9px 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--teal-dark);
+}
+
+button.secondary {
+  background: white;
+  color: var(--teal-dark);
+  border: 1px solid var(--teal);
+}
+
+button[hidden] {
+  display: none;
+}
+
+#submitBtn {
+  background: var(--green);
+}
+
+.status {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.status.good {
+  color: var(--green);
+}
+
+.status.bad {
+  color: var(--red);
+}
+
+table.review {
+  border-collapse: collapse;
+  background: white;
+  margin-top: 14px;
+  width: 100%;
+}
+
+table.review th,
+table.review td {
+  border: 1px solid #b8d3d4;
+  padding: 5px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+table.review th {
+  background: var(--teal-light);
+}
+
+.thanks {
+  font-size: 20px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .field.wide {
+    grid-column: span 1;
+  }
+}
+
+
+/* ===================== NEW IN HOMEWORK 4 ===================== */
+
+html {
+  scroll-padding-top: 110px;       /* so a field that gets focus doesn't hide under the fixed header */
+  scroll-padding-bottom: 60px;
+}
+
+body {
+  padding-bottom: 60px;            /* room so the fixed footer doesn't cover the last content */
+}
+
+/* FIXED HEADER: sticks to the top of the screen while you scroll */
+header#pageHeader {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 10px 24px 8px 24px;
+  transition: padding 0.2s;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.clock {
+  font-size: 14px;
+}
+
+.headerBottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-top: 4px;
+}
+
+.greeting {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.returning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 14px;
+}
+
+.returning label {
+  font-weight: normal;
+  font-size: 14px;
+  margin: 0;
+}
+
+button.small {
+  padding: 4px 12px;
+  font-size: 13px;
+  background: white;
+  color: var(--teal-dark);
+}
+
+button.small:hover {
+  background: var(--teal-light);
+}
+
+/* once you scroll, the header gets smaller so it takes less room */
+header#pageHeader.shrunk {
+  padding: 4px 24px 4px 24px;
+}
+
+header#pageHeader.shrunk h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+header#pageHeader.shrunk .headerBottom {
+  margin-top: 0;
+}
+
+.intro {
+  max-width: 980px;
+  margin: 12px auto 0 auto;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.inlineCheck {
+  font-weight: normal;
+  font-size: 14px;
+}
+
+/* FIXED FOOTER: stays at the bottom of the screen */
+footer#pageFooter {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: var(--teal-dark);
+  color: white;
+  text-align: center;
+  font-size: 13px;
+  padding: 10px 12px;
+  z-index: 50;
+}
+
+/* IFRAMES */
+.visit {
+  max-width: 980px;
+  margin: 18px auto 0 auto;
+  padding: 0 16px;
+}
+
+.visit h2 {
+  margin: 0 0 8px 0;
+  color: var(--teal-dark);
+  font-size: 20px;
+}
+
+.frames {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.frames iframe {
+  width: 100%;
+  height: 260px;
+  border: 1px solid #8aa5a6;
+  border-radius: 6px;
+  background: white;
+}
+
+/* TIMEOUT WARNING */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modalBox {
+  background: white;
+  border-radius: 8px;
+  padding: 22px 28px;
+  max-width: 400px;
+  text-align: center;
+}
+
+.modalBox h2 {
+  margin-top: 0;
+  color: var(--teal-dark);
+}
+
+@media (max-width: 700px) {
+  .frames {
+    grid-template-columns: 1fr;
+  }
+}
+
+.returning button.small {
+  white-space: nowrap;
+}

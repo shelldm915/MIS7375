@@ -1,0 +1,22 @@
+PART 1
+
+URL: https://shelldm915.github.io/MIS7375/homework4.html
+
+
+PART 2
+
+This is the same new patient intake form from Homework 3 (Riverside Family Clinic), with the Homework 4 pieces added. All the HW3 checking still works as before.
+
+Fetch API: the state list comes from states.html and the condition check boxes come from conditions.json, both read with fetch inside try/catch. If a file fails to load, the page shows a message instead of breaking.
+
+iFrames: the body has two. One is an OpenStreetMap map of the clinic that you can drag and zoom, and the other is a page I made (tips.html) with a "before your visit" list.
+
+Content protection: the header is fixed to the top and shrinks once you scroll, and the footer is fixed to the bottom. Both stay on screen the whole time.
+
+Cookie: when you leave the first name box, a cookie saves it for 48 hours. On the next visit the header says "Welcome back, Jane", the first name box is filled in, and a "Not Jane? Click here to start as a NEW USER" check box shows up. Checking it deletes the cookie and the saved answers and clears the form. A Remember me box (checked by default) does the same delete when you uncheck it.
+
+Local storage: every field that isn't secret is saved when you change it. On a return visit a button asks you to confirm it's you, and then everything is filled back in. The SSN and both passwords are never saved.
+
+Time: a clock in the header updates every second. If nothing happens for 4 minutes a warning pops up with a Continue button, and after 5 minutes the form clears itself.
+
+What I'm happiest with is the Not Jane flow, because it has to clear the cookie, the storage, the form and the header all at once. What isn't working: the cookie and saved answers only work when the page is opened from its web address, not by double clicking the file. I only tested in Chrome. The map comes from another website, so it needs an internet connection. My date of birth, phone and address also get saved on this computer, since I only held back the SSN and passwords.
