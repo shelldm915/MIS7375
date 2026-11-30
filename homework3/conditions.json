@@ -1,0 +1,8 @@
+[
+  { "value": "Chicken pox", "label": "Had chicken pox" },
+  { "value": "Measles", "label": "Had measles" },
+  { "value": "Mumps", "label": "Had mumps" },
+  { "value": "Covid-19", "label": "Had Covid-19" },
+  { "value": "Asthma", "label": "Has asthma" },
+  { "value": "Diabetes", "label": "Has diabetes" }
+]
